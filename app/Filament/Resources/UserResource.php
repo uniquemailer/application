@@ -3,17 +3,13 @@
 namespace App\Filament\Resources;
 
 use App\Filament\Resources\UserResource\Pages;
-use App\Filament\Resources\UserResource\RelationManagers;
+use App\Filament\Resources\UserResource\Schemas\UserForm;
+use App\Filament\Resources\UserResource\Tables\UsersTable;
 use App\Models\User;
-use Filament\Forms;
-use Filament\Forms\Components\Select;
-use Filament\Forms\Components\TextInput;
-use Filament\Forms\Form;
+use BackedEnum;
 use Filament\Resources\Resource;
-use Filament\Tables;
+use Filament\Schemas\Schema;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class UserResource extends Resource
 {
@@ -21,59 +17,16 @@ class UserResource extends Resource
 
     protected static ?int $navigationSort = 5;
 
-    protected static ?string $navigationIcon = 'heroicon-o-users';
+    protected static string | BackedEnum | null $navigationIcon = 'heroicon-o-users';
 
-    public static function form(Form $form): Form
+    public static function form(Schema $schema): Schema
     {
-        return $form
-            ->schema([
-                TextInput::make('name')
-                    ->label('Full Name')
-                    ->required()
-                    ->maxLength(250),
-
-                TextInput::make('email')
-                    ->label('Email')
-                    ->required()
-                    ->maxLength(250)
-                    ->unique(User::class, 'email', ignoreRecord: true),
-                Select::make('roles')->relationship(
-                    'roles',
-                    'name'
-                )->required(),
-
-                TextInput::make('password')
-                    ->password()
-                    ->revealable(),
-
-                TextInput::make('password_confirmation')
-                    ->password()
-                    ->autocomplete('password'),
-
-            ])->columns(1);
+        return UserForm::configure($schema);
     }
 
     public static function table(Table $table): Table
     {
-        return $table
-            ->columns([
-                Tables\Columns\TextColumn::make('name')
-                    ->searchable(),
-                Tables\Columns\TextColumn::make('email')
-                    ->searchable(),
-                Tables\Columns\TextColumn::make('roles.name'),
-            ])
-            ->filters([
-                //
-            ])
-            ->actions([
-                Tables\Actions\EditAction::make(),
-            ])
-            ->bulkActions([
-                Tables\Actions\BulkActionGroup::make([
-                    Tables\Actions\DeleteBulkAction::make(),
-                ]),
-            ]);
+        return UsersTable::configure($table);
     }
 
     public static function getRelations(): array

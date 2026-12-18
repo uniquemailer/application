@@ -8,16 +8,18 @@ use Filament\Tables\Table;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Concerns\InteractsWithTable;
 use App\Models\ApiLog as ApiLogModel;
-use Filament\Tables\Actions\Action;
+use BackedEnum;
+use Filament\Actions\Action;
+ 
 use Illuminate\Support\HtmlString;
 
 class ApiLog extends Page implements HasTable
 {
     use InteractsWithTable;
 
-    protected static ?string $navigationIcon = 'heroicon-o-document-text';
+    protected static  string | BackedEnum | null $navigationIcon = 'heroicon-o-document-text';
 
-    protected static string $view = 'filament.pages.api-log';
+    protected string $view = 'filament.pages.api-log';
 
     protected static ?int $navigationSort = 10;
 

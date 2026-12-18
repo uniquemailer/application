@@ -10,7 +10,7 @@ use Illuminate\Support\Carbon;
 
 class ApiRequestsChart extends ChartWidget
 {
-    protected static ?string $heading = 'Daily API Requests';
+    protected ?string $heading = 'Daily API Requests';
 
     protected function getData(): array
     {

@@ -10,7 +10,7 @@ use Illuminate\Support\Carbon;
 
 class DailyEmailsChart extends ChartWidget
 {
-    protected static ?string $heading = 'Daily Emails';
+    protected ?string $heading = 'Daily Emails';
 
     protected function getData(): array
     {

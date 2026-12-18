@@ -5,21 +5,22 @@ namespace App\Filament\Pages;
 use App\Models\EmailAudit;
 use App\Models\ApiLog;
 use Filament\Forms\Components\Checkbox;
-use Filament\Forms\Components\Fieldset;
 use Filament\Forms\Contracts\HasForms;
 use Filament\Pages\Page;
 use Filament\Forms\Concerns\InteractsWithForms;
-use Filament\Forms\Form;
 use Filament\Notifications\Notification;
+use Filament\Schemas\Components\Fieldset;
+use Filament\Schemas\Schema;
 use Illuminate\Support\Facades\DB;
+use BackedEnum;
 
 class Settings extends Page implements HasForms
 {
     use InteractsWithForms;
 
-    protected static ?string $navigationIcon = 'heroicon-o-wrench-screwdriver';
+    protected static  string | BackedEnum | null $navigationIcon = 'heroicon-o-wrench-screwdriver';
 
-    protected static string $view = 'filament.pages.settings';
+    protected string $view = 'filament.pages.settings';
 
     protected static ?int $navigationSort = 50;
 
@@ -30,10 +31,10 @@ class Settings extends Page implements HasForms
         return auth()->user()->hasRole(['admin']);
     }
     
-    public function form(Form $form): Form
+    public function form(Schema $schema): Schema
     {
-        return $form
-            ->schema([
+        return $schema
+            ->components([
                 Fieldset::make('Data Audit')
                     ->schema([
                         Checkbox::make('delete_api_logs')

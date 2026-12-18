@@ -5,8 +5,9 @@ namespace App\Filament\Pages;
 use App\Models\EmailAudit;
 use App\Models\Service;
 use App\Models\Template;
+use BackedEnum;
+use Filament\Actions\Action;
 use Filament\Pages\Page;
-use Filament\Tables\Actions\Action;
 use Filament\Tables\Contracts\HasTable;
 use Filament\Tables\Table;
 use Filament\Tables\Columns\TextColumn;
@@ -18,9 +19,9 @@ class EmailLog extends Page implements HasTable
 {
     use InteractsWithTable;
 
-    protected static ?string $navigationIcon = 'heroicon-o-inbox-arrow-down';
+    protected static  string | BackedEnum | null $navigationIcon = 'heroicon-o-inbox-arrow-down';
 
-    protected static string $view = 'filament.pages.send-box-log';
+    protected string $view = 'filament.pages.send-box-log';
 
     protected static ?int $navigationSort = 1;
 
@@ -54,7 +55,7 @@ class EmailLog extends Page implements HasTable
                             ->toArray()
                     ),
             ])
-            ->actions([
+            ->recordActions([
                 Action::make('message')
                     ->modalHeading(fn(EmailAudit $record) => $record->subject)
                     ->modalContent(function (EmailAudit $record) {
@@ -67,7 +68,7 @@ class EmailLog extends Page implements HasTable
                     ->action(fn(EmailAudit $record) => $record->delete())
                     ->requiresConfirmation()
             ])
-            ->bulkActions([
+            ->toolbarActions([
                 // ...
             ]);
     }

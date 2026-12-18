@@ -3,12 +3,12 @@
 namespace App\Filament\Resources;
 
 use App\Filament\Resources\TemplateResource\Pages;
+use App\Filament\Resources\TemplateResource\Schemas\TemplateForm;
+use App\Filament\Resources\TemplateResource\Tables\TemplatesTable;
 use App\Models\Template;
-use Filament\Forms;
-use Filament\Forms\Components\Section;
-use Filament\Forms\Form;
+use BackedEnum;
 use Filament\Resources\Resource;
-use Filament\Tables;
+use Filament\Schemas\Schema;
 use Filament\Tables\Table;
 
 class TemplateResource extends Resource
@@ -17,57 +17,16 @@ class TemplateResource extends Resource
 
     protected static ?int $navigationSort = 2;
 
-    protected static ?string $navigationIcon = 'heroicon-o-code-bracket';
+    protected static string | BackedEnum | null $navigationIcon = 'heroicon-o-code-bracket';
 
-    public static function form(Form $form): Form
+    public static function form(Schema $schema): Schema
     {
-        return $form
-            ->schema([
-
-                Section::make([
-                    Forms\Components\TextInput::make('name')
-                        ->required(),
-                    Forms\Components\TextInput::make('subject'),
-
-                    Forms\Components\TagsInput::make('placeholders')
-                        ->separator(',')
-                        ->placeholder('Placeholders')
-                        ->columnSpanFull(),
-                    Forms\Components\TagsInput::make('sensitive_placeholders')
-                        ->separator(',')
-                        ->placeholder('Sensitive Placeholders')
-                        ->columnSpanFull(),
-
-                    Forms\Components\Textarea::make('html_template')
-                        ->autosize()
-                        ->columnSpanFull(),
-                    Forms\Components\Textarea::make('text_template')
-                        ->autosize()
-                        ->columnSpanFull(),
-                ])
-            ]);
+        return TemplateForm::configure($schema);
     }
 
     public static function table(Table $table): Table
     {
-        return $table
-            ->columns([
-                Tables\Columns\TextColumn::make('name')
-                    ->searchable(),
-                Tables\Columns\TextColumn::make('subject')
-                    ->searchable(),
-            ])
-            ->filters([
-                //
-            ])
-            ->actions([
-                Tables\Actions\EditAction::make(),
-            ])
-            ->bulkActions([
-                Tables\Actions\BulkActionGroup::make([
-                    //Tables\Actions\DeleteBulkAction::make(),
-                ]),
-            ]);
+        return TemplatesTable::configure($table);
     }
 
     public static function getRelations(): array

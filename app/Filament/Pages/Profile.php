@@ -8,19 +8,22 @@ use Filament\Forms\Components\TextInput;
 use Filament\Forms\Concerns\InteractsWithForms;
 use Filament\Forms\Contracts\HasForms;
 use Filament\Pages\Page;
-use Filament\Forms\Form;
+use Filament\Schemas\Schema;
 use Filament\Notifications\Notification;
 use Illuminate\Support\Facades\Hash;
+use BackedEnum;
+use Filament\Schemas\Components\Flex;
+use Filament\Schemas\Components\Section;
 
 class Profile extends Page implements HasForms
 {
     use InteractsWithForms;
     
-    protected static ?string $navigationIcon = 'heroicon-o-user';
+    protected static  string | BackedEnum | null $navigationIcon = 'heroicon-o-user';
 
     protected static ?int $navigationSort = 14;
 
-    protected static string $view = 'filament.pages.profile';
+    protected string $view = 'filament.pages.profile';
 
     
     public User $user;
@@ -37,28 +40,34 @@ class Profile extends Page implements HasForms
         ]);
     }
 
-    public function form(Form $form): Form
+    public function form(Schema $schema): Schema
     {
-        return $form
-            ->schema([
-                TextInput::make('name')
-                    ->label('Full Name')
-                    ->required()
-                    ->maxLength(250),
+        return $schema
+            ->components([
+                Flex::make([
+                    Section::make([
+                        TextInput::make('name')
+                            ->label('Full Name')
+                            ->required()
+                            ->maxLength(250),
 
-                TextInput::make('email')
-                    ->label('Email')
-                    ->required()
-                    ->maxLength(250)
-                    ->unique(User::class, 'email', ignoreRecord: true),
+                        TextInput::make('email')
+                            ->label('Email')
+                            ->required()
+                            ->maxLength(250)
+                            ->unique(User::class, 'email', ignoreRecord: true),
+                
+                        TextInput::make('password')
+                            ->password()
+                            ->revealable(),
 
-                TextInput::make('password')
-                    ->password()
-                    ->revealable(),
+                        TextInput::make('password_confirmation')
+                        ->password()
+                        ->autocomplete('password')
 
-                TextInput::make('password_confirmation')
-                    ->password()
-                    ->autocomplete('password')
+                ])
+                ])->columnSpanFull()
+                    
             ])
             ->model(auth()->user())
             ->statePath('data');

@@ -1,17 +1,26 @@
 {
   "resources/css/app.css": {
-    "file": "assets/app-w40geAFS.js",
+    "file": "assets/app-tn0RQdqM.css",
+    "src": "resources/css/app.css",
     "isEntry": true,
-    "src": "resources/css/app.css"
+    "name": "app",
+    "names": [
+      "app.css"
+    ]
   },
   "resources/css/filament/admin/theme.css": {
-    "file": "assets/theme-NKSJloL1.css",
+    "file": "assets/theme-DFB24pkO.css",
+    "src": "resources/css/filament/admin/theme.css",
     "isEntry": true,
-    "src": "resources/css/filament/admin/theme.css"
+    "name": "theme",
+    "names": [
+      "theme.css"
+    ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-gkggixxs.js",
-    "isEntry": true,
-    "src": "resources/js/app.js"
+    "file": "assets/app-BRb90cA6.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true
   }
 }

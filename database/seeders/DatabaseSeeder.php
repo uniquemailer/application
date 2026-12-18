@@ -10,6 +10,7 @@ use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Spatie\Permission\Models\Role;
 
 class DatabaseSeeder extends Seeder
@@ -52,14 +53,17 @@ class DatabaseSeeder extends Seeder
             ->create();
     }
 
-    private function truncateTables(array $tables)
+    private function truncateTables(array $tables): void
     {
-        DB::statement('SET FOREIGN_KEY_CHECKS = 0;');
+        Schema::disableForeignKeyConstraints();
         Model::unguard();
-        foreach ($tables as $table) {
-            DB::table($table)->truncate();
-        }
 
-        DB::statement('SET FOREIGN_KEY_CHECKS = 1;');
+        try {
+            foreach ($tables as $table) {
+                DB::table($table)->truncate();
+            }
+        } finally {
+            Schema::enableForeignKeyConstraints();
+        }
     }
 }

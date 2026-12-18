@@ -10,7 +10,7 @@ class ViewService extends ViewRecord
 {
     protected static string $resource = ServiceResource::class;
 
-    protected static string $view = 'filament.resources.services.pages.view-service';
+    protected string $view = 'filament.resources.services.pages.view-service';
 
     public function getExampleJson()
     {

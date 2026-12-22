@@ -1,0 +1,19 @@
+{
+    "agents": [
+        "antigravity"
+    ],
+    "cloud": false,
+    "guidelines": true,
+    "packages": [
+        "filament/filament",
+        "spatie/laravel-permission"
+    ],
+    "skills": [
+        "infer-conventions",
+        "laravel-best-practices",
+        "testing-best-practices",
+        "tailwindcss-development",
+        "filament-development",
+        "laravel-permission-development"
+    ]
+}

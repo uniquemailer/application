@@ -41,12 +41,16 @@ class ApiLog extends Page implements HasTable
             ->filters([
                 // ...
             ])
-            ->actions([
+            ->recordActions([
 
                 Action::make('request')
                     ->modalContent(function(ApiLogModel $record){
-                        $request = json_decode($record->request);
-                        return new HtmlString('<pre>'. json_encode($request, JSON_PRETTY_PRINT) .'</pre>');
+                        $request = $record->request;
+                        return new HtmlString(
+                            '<pre style="white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; overflow: auto; max-height: 70vh; text-align: left; padding: 1rem; width: 100%;">'
+                            . e(json_encode($request, JSON_PRETTY_PRINT))
+                            . '</pre>'
+                        );
                     })->closeModalByClickingAway()
                     ->modalSubmitAction(false)
                     ->modalCancelAction(false),
@@ -55,7 +59,7 @@ class ApiLog extends Page implements HasTable
                     ->action(fn (ApiLogModel $record) => $record->delete())
                     ->requiresConfirmation()
             ])
-            ->bulkActions([
+            ->toolbarActions([
                 // ...
             ]);
     }

@@ -8,7 +8,6 @@ use App\Mail\PostHtmlMail;
 use App\Mail\PostTextMail;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
-use Illuminate\Support\Facades\Concurrency;
 
 class EmailService
 {
@@ -20,10 +19,8 @@ class EmailService
      */
     public function sendQueue(Receipt $receipt, Email $email): void
     {
-        Concurrency::defer([
-            fn() => $this->sendToPrimaryContact($receipt, $email),
-            fn() => $this->sendToGroups($receipt, $email)
-        ]);
+        $this->sendToPrimaryContact($receipt, $email);
+        $this->sendToGroups($receipt, $email);
     }
 
     private function sendToPrimaryContact(Receipt $receipt, Email $email): void

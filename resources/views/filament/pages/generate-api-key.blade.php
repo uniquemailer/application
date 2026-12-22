@@ -1,14 +1,37 @@
 <x-filament-panels::page>
-    <div class="w-full p-4">
-        <form wire:submit="generateApiKey" class="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4 p-4">
-
-            <div class="mb-4">
-                <input class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" id="key" type="text" placeholder="*************************************" value="{{$key}}">
+    <div class="w-full" x-data="{ copied: false }">
+        <form wire:submit="generateApiKey">
+            <div style="margin-bottom: 1rem;">
+                <x-filament::input.wrapper class="w-full">
+                    <x-filament::input
+                        id="key"
+                        type="text"
+                        readonly
+                        placeholder="*************************************"
+                        value="{{ $key }}"
+                    />
+                </x-filament::input.wrapper>
             </div>
-            <div class="flex items-center justify-between">
+
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
                 <x-filament::button type="submit">
                     Generate New API Key
                 </x-filament::button>
+
+                @if ($hasGeneratedKey)
+                    <x-filament::button
+                        type="button"
+                        color="gray"
+                        x-on:click="
+                            navigator.clipboard.writeText($wire.key);
+                            copied = true;
+                            setTimeout(() => copied = false, 2000);
+                        "
+                    >
+                        <span x-show="!copied">Copy</span>
+                        <span x-show="copied" x-cloak>Copied!</span>
+                    </x-filament::button>
+                @endif
             </div>
         </form>
     </div>

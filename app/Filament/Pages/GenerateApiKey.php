@@ -16,10 +16,12 @@ class GenerateApiKey extends Page
 
     public string $key;
 
+    public bool $hasGeneratedKey = false;
 
     public function mount()
     {
         $this->key = '**********************************';
+        $this->hasGeneratedKey = false;
     }
 
     public function generateApiKey()
@@ -27,5 +29,6 @@ class GenerateApiKey extends Page
         $user = Auth::user();
         $created_token = $user->createToken('api-client', ['send']);
         $this->key = $created_token->plainTextToken;
+        $this->hasGeneratedKey = true;
     }
 }

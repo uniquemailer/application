@@ -2,9 +2,6 @@
 
 namespace App\Contracts;
 
-use App\Models\ContactGroup;
-use Illuminate\Support\Collection;
-
 class Receipt
 {
     protected array $emails = [];
@@ -14,11 +11,12 @@ class Receipt
     public function setToEmails(array $emails)
     {
         foreach ($emails as $email) {
-            $this->emails[]  = $email;
+            $this->emails[] = $email;
         }
+
         return $this;
     }
- 
+
     public function setGroupEmails($contactGroups)
     {
         foreach ($contactGroups as $contactGroup) {
@@ -26,9 +24,10 @@ class Receipt
                 continue;
             }
             foreach ($contactGroup->contacts as $contact) {
-                $this->contactGroups[]  = $contact->email;
+                $this->contactGroups[] = $contact->email;
             }
         }
+
         return $this;
     }
 

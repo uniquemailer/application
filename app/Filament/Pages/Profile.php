@@ -3,29 +3,27 @@
 namespace App\Filament\Pages;
 
 use App\Models\User;
-
+use BackedEnum;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Concerns\InteractsWithForms;
 use Filament\Forms\Contracts\HasForms;
-use Filament\Pages\Page;
-use Filament\Schemas\Schema;
 use Filament\Notifications\Notification;
-use Illuminate\Support\Facades\Hash;
-use BackedEnum;
+use Filament\Pages\Page;
 use Filament\Schemas\Components\Flex;
 use Filament\Schemas\Components\Section;
+use Filament\Schemas\Schema;
+use Illuminate\Support\Facades\Hash;
 
 class Profile extends Page implements HasForms
 {
     use InteractsWithForms;
-    
-    protected static  string | BackedEnum | null $navigationIcon = 'heroicon-o-user';
+
+    protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-user';
 
     protected static ?int $navigationSort = 14;
 
     protected string $view = 'filament.pages.profile';
 
-    
     public User $user;
 
     public ?array $data = [];
@@ -33,7 +31,7 @@ class Profile extends Page implements HasForms
     public function mount(): void
     {
         $this->user = auth()->user();
-        
+
         $this->form->fill([
             'name' => $this->user->name,
             'email' => $this->user->email,
@@ -56,18 +54,18 @@ class Profile extends Page implements HasForms
                             ->required()
                             ->maxLength(250)
                             ->unique(User::class, 'email', ignoreRecord: true),
-                
+
                         TextInput::make('password')
                             ->password()
                             ->revealable(),
 
                         TextInput::make('password_confirmation')
-                        ->password()
-                        ->autocomplete('password')
+                            ->password()
+                            ->autocomplete('password'),
 
-                ])
-                ])->columnSpanFull()
-                    
+                    ]),
+                ])->columnSpanFull(),
+
             ])
             ->model(auth()->user())
             ->statePath('data');
@@ -84,9 +82,9 @@ class Profile extends Page implements HasForms
         ]);
 
         $this->user->update($state);
-        Notification::make() 
+        Notification::make()
             ->title('Your profile has been updated.')
             ->success()
-            ->send(); 
+            ->send();
     }
 }

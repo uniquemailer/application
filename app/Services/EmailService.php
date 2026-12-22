@@ -2,28 +2,22 @@
 
 namespace App\Services;
 
-use App\Helpers\Email;
 use App\Contracts\Receipt;
+use App\Helpers\Email;
 use App\Mail\PostHtmlMail;
 use App\Mail\PostTextMail;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
-use Illuminate\Support\Facades\Concurrency;
 
 class EmailService
 {
     /**
      * Sends an email to a list of recipients, split into chunks of 1 and queues them.
-     *
-     * @param Receipt $receipt
-     * @param Email $email
      */
     public function sendQueue(Receipt $receipt, Email $email): void
     {
-        Concurrency::defer([
-            fn() => $this->sendToPrimaryContact($receipt, $email),
-            fn() => $this->sendToGroups($receipt, $email)
-        ]);
+        $this->sendToPrimaryContact($receipt, $email);
+        $this->sendToGroups($receipt, $email);
     }
 
     private function sendToPrimaryContact(Receipt $receipt, Email $email): void
@@ -38,7 +32,7 @@ class EmailService
             // Log the transaction id and the recipients being sent to
             Log::debug('Sending to the queue', [
                 'TransactionId' => $email->getTransactionId(),
-                'To' => $chunk
+                'To' => $chunk,
             ]);
 
             // Determine the type of email to send based on the email type
@@ -51,7 +45,7 @@ class EmailService
             }
             $count++;
         }
-        Log::debug('Sent ' . $count . ' emails to primary contact list');
+        Log::debug('Sent '.$count.' emails to primary contact list');
     }
 
     private function sendToGroups(Receipt $receipt, Email $email): void
@@ -60,7 +54,7 @@ class EmailService
 
         Log::debug('Sending the email to the group contact list', [
             'TransactionId' => $email->getTransactionId(),
-            'To' => $groupEmails
+            'To' => $groupEmails,
         ]);
 
         $count = $groupEmails->count();
@@ -75,6 +69,6 @@ class EmailService
             }
         }
 
-        Log::debug('Sent ' . $count . ' emails to group contact list');
+        Log::debug('Sent '.$count.' emails to group contact list');
     }
 }

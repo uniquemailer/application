@@ -17,7 +17,7 @@ class ServiceResource extends Resource
 
     protected static ?string $model = Service::class;
 
-    protected static string | BackedEnum | null $navigationIcon = 'heroicon-o-circle-stack';
+    protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-circle-stack';
 
     public static function form(Schema $schema): Schema
     {

@@ -1,16 +1,18 @@
 <?php
 
-use function Pest\Laravel\{get};
-
 use App\Contracts\Receipt;
 use App\Helpers\Email;
 use App\Mail\PostHtmlMail;
-use App\Models\User;
-use Laravel\Sanctum\Sanctum;
 use App\Models\Service;
 use App\Models\Template;
+use App\Models\User;
 use App\Services\EmailService;
 use Illuminate\Support\Facades\Mail;
+use Laravel\Sanctum\Sanctum;
+
+beforeEach(function () {
+    Sanctum::actingAs(User::factory()->create(), ['send']);
+});
 
 it('must return a 404', function () {
 
@@ -29,28 +31,25 @@ it('must return a 404', function () {
     $response->assertStatus(404);
 });
 
-
 it('must return a 201', function () {
 
     Template::factory()->create();
     $service = Service::factory()->create();
 
     $data = [
-        'data' =>
-        [
-            "customer_name" => fake()->name(),
-            "customer_email" => fake()->email(),
-            "product_name" => fake()->catchPhrase()
+        'data' => [
+            'customer_name' => fake()->name(),
+            'customer_email' => fake()->email(),
+            'product_name' => fake()->catchPhrase(),
         ],
         'to' => [
-            fake()->email()
-        ]
+            fake()->email(),
+        ],
     ];
 
     $response = $this->postJson("/api/services/{$service->slug}/send", $data);
     $response->assertStatus(201);
 });
-
 
 it('can see a sucessful result', function () {
 
@@ -58,24 +57,22 @@ it('can see a sucessful result', function () {
     $service = Service::factory()->create();
 
     $data = [
-        'data' =>
-        [
-            "customer_name" => fake()->name(),
-            "customer_email" => fake()->email(),
-            "product_name" => fake()->catchPhrase()
+        'data' => [
+            'customer_name' => fake()->name(),
+            'customer_email' => fake()->email(),
+            'product_name' => fake()->catchPhrase(),
         ],
         'to' => [
-            fake()->email()
-        ]
+            fake()->email(),
+        ],
     ];
 
     $response = $this->postJson("/api/services/{$service->slug}/send", $data);
     $response->assertJsonStructure([
         'message',
-        'queue_id'
+        'queue_id',
     ]);
 });
-
 
 it(' is sending a missing data', function () {
 
@@ -83,20 +80,19 @@ it(' is sending a missing data', function () {
     $service = Service::factory()->create();
 
     $data = [
-        'data' =>
-        [
-            "customer_name" => fake()->name(),
-            "product_name" => fake()->catchPhrase()
+        'data' => [
+            'customer_name' => fake()->name(),
+            'product_name' => fake()->catchPhrase(),
         ],
         'to' => [
-            fake()->email()
-        ]
+            fake()->email(),
+        ],
     ];
 
     $response = $this->postJson("/api/services/{$service->slug}/send", $data);
     $response->assertJsonStructure([
         'message',
-        'queue_id'
+        'queue_id',
     ]);
 });
 
@@ -106,13 +102,13 @@ it(' is sending a wrong data', function () {
     $service = Service::factory()->create();
 
     $data = [
-        
+
     ];
 
     $response = $this->postJson("/api/services/{$service->slug}/send", $data);
     $response->assertJsonStructure([
         'message',
-        'errors'
+        'errors',
     ]);
 });
 
@@ -122,20 +118,19 @@ it(' is sending multiple email', function () {
     $service = Service::factory()->create();
 
     $data = [
-        'data' =>
-        [
-            "customer_name" => fake()->name(),
-            "product_name" => fake()->catchPhrase()
+        'data' => [
+            'customer_name' => fake()->name(),
+            'product_name' => fake()->catchPhrase(),
         ],
         'to' => [
-            fake()->email(), fake()->email()
-        ]
+            fake()->email(), fake()->email(),
+        ],
     ];
 
     $response = $this->postJson("/api/services/{$service->slug}/send", $data);
     $response->assertJsonStructure([
         'message',
-        'queue_id'
+        'queue_id',
     ]);
 });
 
@@ -146,15 +141,14 @@ test('mail sent', function () {
     $service = Service::factory()->create();
 
     $data = [
-        'data' =>
-        [
-            "customer_name" => fake()->name(),
-            "customer_email" => fake()->email(),
-            "product_name" => fake()->catchPhrase()
+        'data' => [
+            'customer_name' => fake()->name(),
+            'customer_email' => fake()->email(),
+            'product_name' => fake()->catchPhrase(),
         ],
         'to' => [
-            fake()->email()
-        ]
+            fake()->email(),
+        ],
     ];
 
     $this->postJson("/api/services/{$service->slug}/send", $data);
@@ -170,39 +164,36 @@ test(' contains the correct variables', function () {
 
     $template_subject = $service->template_subject;
     $request = [
-        'data' =>
-        [
-            "customer_name" => fake()->name(),
-            "customer_email" => fake()->email(),
-            "product_name" => fake()->catchPhrase()
+        'data' => [
+            'customer_name' => fake()->name(),
+            'customer_email' => fake()->email(),
+            'product_name' => fake()->catchPhrase(),
         ],
         'to' => [
-            fake()->email()
-        ]
+            fake()->email(),
+        ],
     ];
- 
-    $email = new Email();
+
+    $email = new Email;
     $email->setService($service);
     $email->createContent($request['data']);
     $email->setTransactionId();
 
-/*     $to_emails = $email->getEmailsFromRequest($data);
+    /*     $to_emails = $email->getEmailsFromRequest($data);
 
-    $contactGroups = $service->contactGroups()->with('contacts')->get();
-    $receipt = (new Receipt())
-                ->setToEmails($to_emails)
-                ->setGroupEmails($contactGroups);
+        $contactGroups = $service->contactGroups()->with('contacts')->get();
+        $receipt = (new Receipt())
+                    ->setToEmails($to_emails)
+                    ->setGroupEmails($contactGroups);
 
-    $emailService = new EmailService(); */
-
+        $emailService = new EmailService(); */
 
     $mailable = new PostHtmlMail($email);
     $mailable->assertSeeInHtml($request['data']['customer_name']);
     $mailable->assertSeeInHtml($request['data']['customer_email']);
     $mailable->assertSeeInHtml($request['data']['product_name']);
-    $mailable->assertHasSubject($template_subject);    
+    $mailable->assertHasSubject($template_subject);
 });
- 
 
 test(' is sending the email coorect  the correct receipts', function () {
     Mail::fake();
@@ -211,18 +202,17 @@ test(' is sending the email coorect  the correct receipts', function () {
     $service = Service::factory()->create();
 
     $request = [
-        'data' =>
-        [
-            "customer_name" => fake()->name(),
-            "customer_email" => fake()->email(),
-            "product_name" => fake()->catchPhrase()
+        'data' => [
+            'customer_name' => fake()->name(),
+            'customer_email' => fake()->email(),
+            'product_name' => fake()->catchPhrase(),
         ],
         'to' => [
-            fake()->email()
-        ]
+            fake()->email(),
+        ],
     ];
- 
-    $email = new Email();
+
+    $email = new Email;
     $email->setService($service);
     $email->createContent($request['data']);
     $email->setTransactionId();
@@ -230,14 +220,14 @@ test(' is sending the email coorect  the correct receipts', function () {
     $to_emails = $email->getEmailsFromRequest($request['to']);
 
     $contactGroups = $service->contactGroups()->with('contacts')->get();
-    $receipt = (new Receipt())
-                ->setToEmails($to_emails)
-                ->setGroupEmails($contactGroups);
- 
+    $receipt = (new Receipt)
+        ->setToEmails($to_emails)
+        ->setGroupEmails($contactGroups);
+
     $mailable = new PostHtmlMail($email);
     $email_collection = $receipt->getEmailCollection();
     $chunks = $email_collection->chunk(1);
-   
+
     foreach ($chunks as $chunk) {
         $mailable->to($chunk);
     }

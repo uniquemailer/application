@@ -2,18 +2,14 @@
 
 namespace Database\Factories;
 
-use App\Models\Membership;
-use App\Models\Profile;
-use App\Models\Team;
 use App\Models\User;
-use Carbon\Carbon;
-use Illuminate\Support\Str;
-use Laravel\Jetstream\Features;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
- 
+use Illuminate\Support\Str;
+use Spatie\Permission\Contracts\Role;
+
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\User>
+ * @extends Factory<User>
  */
 class UserFactory extends Factory
 {
@@ -38,8 +34,7 @@ class UserFactory extends Factory
     }
 
     /**
-     * @param array|\Spatie\Permission\Contracts\Role|string  ...$roles
-     * @return UserFactory
+     * @param  array|Role|string  ...$roles
      */
     private function assignRole(...$roles): UserFactory
     {
@@ -54,10 +49,10 @@ class UserFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => $this->faker->firstName() . ' '. $this->faker->lastName(),
+            'name' => $this->faker->firstName().' '.$this->faker->lastName(),
             'email' => $this->faker->unique()->safeEmail(),
             'email_verified_at' => now(),
-            'password' => Hash::make('password'), // password 
+            'password' => Hash::make('password'), // password
             'remember_token' => Str::random(10),
         ];
     }

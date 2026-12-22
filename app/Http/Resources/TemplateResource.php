@@ -18,7 +18,7 @@ class TemplateResource extends JsonResource
             'name' => $this->name,
             'subject' => $this->subject,
             'placeholders' => $this->placeholders,
-            'sensitive_placeholders' => $this->sensitive_placeholders
+            'sensitive_placeholders' => $this->sensitive_placeholders,
         ];
     }
 }

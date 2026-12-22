@@ -2,17 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
-
-use Illuminate\Http\Request;
-use App\Helpers\Email;
-use App\Contracts\Receipt;
-use App\Models\Service;
-use Illuminate\Support\Facades\Auth;
-
 use App\Http\Controllers\Controller;
-use App\Http\Requests\SendEmailRequest;
-use App\Services\EmailService;
-use App\Services\LogService;
 
 class ApiController extends Controller
 {
@@ -21,10 +11,11 @@ class ApiController extends Controller
         return response(null, 404)->header('Content-Type', 'application/json');
     }
 
-    public function include(string $relationship) : bool {
+    public function include(string $relationship): bool
+    {
         $param = request()->get('include');
 
-        if (!isset($param)) {
+        if (! isset($param)) {
             return false;
         }
 
@@ -32,5 +23,4 @@ class ApiController extends Controller
 
         return in_array(strtolower($relationship), $includeValues);
     }
- 
 }

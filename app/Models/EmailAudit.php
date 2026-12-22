@@ -20,5 +20,4 @@ class EmailAudit extends Model
     protected $casts = [
         'to' => 'array',
     ];
-
 }

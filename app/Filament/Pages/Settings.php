@@ -2,23 +2,23 @@
 
 namespace App\Filament\Pages;
 
-use App\Models\EmailAudit;
 use App\Models\ApiLog;
+use App\Models\EmailAudit;
+use BackedEnum;
 use Filament\Forms\Components\Checkbox;
-use Filament\Forms\Contracts\HasForms;
-use Filament\Pages\Page;
 use Filament\Forms\Concerns\InteractsWithForms;
+use Filament\Forms\Contracts\HasForms;
 use Filament\Notifications\Notification;
+use Filament\Pages\Page;
 use Filament\Schemas\Components\Fieldset;
 use Filament\Schemas\Schema;
 use Illuminate\Support\Facades\DB;
-use BackedEnum;
 
 class Settings extends Page implements HasForms
 {
     use InteractsWithForms;
 
-    protected static  string | BackedEnum | null $navigationIcon = 'heroicon-o-wrench-screwdriver';
+    protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-wrench-screwdriver';
 
     protected string $view = 'filament.pages.settings';
 
@@ -30,7 +30,7 @@ class Settings extends Page implements HasForms
     {
         return auth()->user()->hasRole(['admin']);
     }
-    
+
     public function form(Schema $schema): Schema
     {
         return $schema
@@ -43,7 +43,7 @@ class Settings extends Page implements HasForms
                             ->helperText('It will delete all email logs older than 7 days'),
                         Checkbox::make('expire_all_api_keys')
                             ->helperText('This action will de-active all forms'),
-                    ])->columns(1)
+                    ])->columns(1),
             ])->statePath('data');
     }
 
@@ -54,6 +54,7 @@ class Settings extends Page implements HasForms
             $this->$key();
         }
     }
+
     private function delete_email_logs()
     {
         EmailAudit::whereDate('created_at', '<=', now()->subDays(7))->delete();
@@ -62,6 +63,7 @@ class Settings extends Page implements HasForms
             ->success()
             ->send();
     }
+
     private function delete_api_logs()
     {
         ApiLog::whereDate('created_at', '<=', now()->subDays(7))->delete();
@@ -70,6 +72,7 @@ class Settings extends Page implements HasForms
             ->success()
             ->send();
     }
+
     private function expire_all_api_keys()
     {
         DB::table('personal_access_tokens')

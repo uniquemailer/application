@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string('first_name')->nullable();
             $table->string('last_name')->nullable();
             $table->unsignedBigInteger('contact_group_id')->nullable()->unsigned();
-            $table->foreign('contact_group_id')->references('id')->onDelete('cascade')->on('contact_groups');       
+            $table->foreign('contact_group_id')->references('id')->onDelete('cascade')->on('contact_groups');
             $table->timestamps();
         });
     }

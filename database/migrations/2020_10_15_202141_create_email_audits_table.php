@@ -15,13 +15,13 @@ class CreateEmailAuditsTable extends Migration
     {
         Schema::create('email_audits', function (Blueprint $table) {
             $table->id();
-            $table->text('message');           
+            $table->text('message');
             $table->json('to')->nullable();
             $table->json('cc')->nullable();
-            $table->string('subject')->nullable();  
-            $table->string('service')->nullable();  
-            $table->string('template')->nullable();  
-            $table->string('transaction_id')->index()->nullable();                    
+            $table->string('subject')->nullable();
+            $table->string('service')->nullable();
+            $table->string('template')->nullable();
+            $table->string('transaction_id')->index()->nullable();
             $table->timestamps();
         });
     }

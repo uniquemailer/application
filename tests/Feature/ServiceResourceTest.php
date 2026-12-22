@@ -6,11 +6,9 @@ use App\Models\Template;
 
 use function Pest\Livewire\livewire;
 
-
 it('can render page', function () {
     $this->get(ServiceResource::getUrl('index'))->assertSuccessful();
 });
-
 
 it('can create', function () {
     Template::factory()->create();
@@ -20,7 +18,7 @@ it('can create', function () {
         ->fillForm([
             'name' => $newData->name,
             'template_id' => $newData->template_id,
-            'email_type' => 'HTML'
+            'email_type' => 'HTML',
         ])
         ->call('create')
         ->assertHasNoFormErrors();

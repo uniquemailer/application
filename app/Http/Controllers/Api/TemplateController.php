@@ -10,7 +10,7 @@ class TemplateController extends ApiController
     public function index()
     {
         $templates = Template::paginate();
+
         return TemplateResource::collection($templates);
     }
- 
 }

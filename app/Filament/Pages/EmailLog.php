@@ -8,18 +8,18 @@ use App\Models\Template;
 use BackedEnum;
 use Filament\Actions\Action;
 use Filament\Pages\Page;
-use Filament\Tables\Contracts\HasTable;
-use Filament\Tables\Table;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Concerns\InteractsWithTable;
+use Filament\Tables\Contracts\HasTable;
 use Filament\Tables\Filters\SelectFilter;
+use Filament\Tables\Table;
 use Illuminate\Support\HtmlString;
 
 class EmailLog extends Page implements HasTable
 {
     use InteractsWithTable;
 
-    protected static  string | BackedEnum | null $navigationIcon = 'heroicon-o-inbox-arrow-down';
+    protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-inbox-arrow-down';
 
     protected string $view = 'filament.pages.send-box-log';
 
@@ -46,7 +46,7 @@ class EmailLog extends Page implements HasTable
                             ->toArray()
                     ),
 
-                    SelectFilter::make('service')
+                SelectFilter::make('service')
                     ->placeholder('Filter by service')
                     ->label('service:')
                     ->options(
@@ -57,16 +57,16 @@ class EmailLog extends Page implements HasTable
             ])
             ->recordActions([
                 Action::make('message')
-                    ->modalHeading(fn(EmailAudit $record) => $record->subject)
+                    ->modalHeading(fn (EmailAudit $record) => $record->subject)
                     ->modalContent(function (EmailAudit $record) {
-                        return new HtmlString('<pre>' . $record->message . '</pre>');
+                        return new HtmlString('<pre>'.$record->message.'</pre>');
                     })->closeModalByClickingAway()
                     ->modalSubmitAction(false)
                     ->modalCancelAction(false),
 
                 Action::make('delete')
-                    ->action(fn(EmailAudit $record) => $record->delete())
-                    ->requiresConfirmation()
+                    ->action(fn (EmailAudit $record) => $record->delete())
+                    ->requiresConfirmation(),
             ])
             ->toolbarActions([
                 // ...

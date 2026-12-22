@@ -16,14 +16,14 @@ class ApiLogResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
- 
+
             'transaction_id' => $this->transaction_id,
             'request' => $this->request,
             'user' => $this->user_name,
             'service' => $this->service_name,
             'created_at' => $this->created_at,
             'status' => $this->status ? 'ACCEPTED' : 'WAITING',
-            'email_audit' => EmailAuditResource::collection(EmailAudit::where('transaction_id', $this->transaction_id)->get())
+            'email_audit' => EmailAuditResource::collection(EmailAudit::where('transaction_id', $this->transaction_id)->get()),
         ];
     }
 }

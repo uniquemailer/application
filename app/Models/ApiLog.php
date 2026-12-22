@@ -5,15 +5,14 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-
 class ApiLog extends Model
 {
     use HasFactory;
 
-    protected $guarded = ['transaction_id', 'request', 'user_id', 'service_id', 'status'];  
- 
+    protected $guarded = ['transaction_id', 'request', 'user_id', 'service_id', 'status'];
+
     protected $casts = [
-        'request' => 'array'
+        'request' => 'array',
     ];
 
     protected $table = 'api_audits';
@@ -32,7 +31,7 @@ class ApiLog extends Model
     {
         return $this->belongsTo(Service::class);
     }
-    
+
     public function getServiceNameAttribute()
     {
         return $this->service?->name;

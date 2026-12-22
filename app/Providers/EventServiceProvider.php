@@ -23,7 +23,7 @@ class EventServiceProvider extends ServiceProvider
         ],
         'Illuminate\Mail\Events\MessageSent' => [
             'App\Listeners\LogSentMessage',
-        ],       
+        ],
     ];
 
     /**

@@ -47,7 +47,6 @@ class DatabaseSeeder extends Seeder
             'email' => 'test@example.com',
         ]);
 
-
         Service::factory(3)
             ->hasAttached($groups)
             ->create();

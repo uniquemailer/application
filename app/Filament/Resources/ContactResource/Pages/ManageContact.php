@@ -24,12 +24,11 @@ class ManageContact extends ManageRecords
             ->success()
             ->title('The contact has been updated successfully');
     }
-    
+
     protected function getCreatedNotification(): ?Notification
     {
         return Notification::make()
             ->success()
             ->title('A new contact has been created successfully');
     }
-
 }

@@ -17,7 +17,7 @@ class ContactResource extends Resource
 
     protected static ?int $navigationSort = 3;
 
-    protected static string | BackedEnum | null $navigationIcon = 'heroicon-o-at-symbol';
+    protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-at-symbol';
 
     public static function form(Schema $schema): Schema
     {

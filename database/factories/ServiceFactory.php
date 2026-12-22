@@ -16,11 +16,12 @@ class ServiceFactory extends Factory
     public function definition()
     {
         $name = $this->faker->word();
+
         return [
             'name' => $name,
             'template_id' => Template::all()->random()->id,
             'email_type' => 'HTML',
-            'slug' => Str::of($name)->slug('-')
+            'slug' => Str::of($name)->slug('-'),
         ];
     }
 }

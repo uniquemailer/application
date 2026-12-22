@@ -21,8 +21,8 @@ class CreateServicesTable extends Migration
             $table->string('email_type')->default('HTML');
             $table->foreignIdFor(Template::class)->noActionOnUpdate();
 
-/*             $table->unsignedBigInteger('template_id')->nullable()->unsigned();
-            $table->foreign('template_id')->references('id')->onDelete('cascade')->on('templates'); */
+            /*             $table->unsignedBigInteger('template_id')->nullable()->unsigned();
+                        $table->foreign('template_id')->references('id')->onDelete('cascade')->on('templates'); */
             $table->softDeletes();
             $table->timestamps();
         });

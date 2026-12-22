@@ -23,8 +23,8 @@ class SenderApiController extends ApiController
         LogService $logService,
         EmailService $emailService
     ): JsonResponse {
- 
-        $email = new Email();
+
+        $email = new Email;
         $email->setService($service);
         $email->createContent($request->data);
         $email->setTransactionId($request->transaction_id);
@@ -39,7 +39,7 @@ class SenderApiController extends ApiController
             $request->user()
         );
 
-        $receipt = (new Receipt())
+        $receipt = (new Receipt)
             ->setToEmails($email->getEmailsFromRequest($request->to))
             ->setGroupEmails($service->contactGroups()->with('contacts')->get());
 

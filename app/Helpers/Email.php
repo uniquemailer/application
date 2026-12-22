@@ -2,18 +2,24 @@
 
 namespace App\Helpers;
 
+use App\Models\Service;
 use App\Models\Template;
 use Illuminate\Support\Str;
-use App\Models\Service; 
 
 class Email
 {
     protected $template;
+
     protected $service;
+
     protected $placeholders;
+
     protected $transaction_id;
+
     protected $subject;
+
     protected $sensitive_keys;
+
     protected $email_type = 'HTML';
 
     /**
@@ -27,7 +33,7 @@ class Email
     /**
      * Set the value of sensitive keys
      *
-     * @return  self
+     * @return self
      */
     public function setSensitiveKeys($keys)
     {
@@ -47,7 +53,7 @@ class Email
     /**
      * Set the value of transaction_id
      *
-     * @return  self
+     * @return self
      */
     public function setTransactionId($transaction_id = null)
     {
@@ -67,7 +73,7 @@ class Email
     /**
      * Set the value of subject
      *
-     * @return  self
+     * @return self
      */
     public function setSubject($subject)
     {
@@ -87,7 +93,7 @@ class Email
     /**
      * Set the value of placeholders
      *
-     * @return  self
+     * @return self
      */
     public function setPlaceholders($placeholders)
     {
@@ -141,8 +147,8 @@ class Email
         $this->setTemplate($service->template);
         $this->setPlaceholders($variables);
         $this->email_type = $service->email_type;
-    } 
-    
+    }
+
     private function updateVariableList($placeholders, array $request)
     {
         $variables = [];
@@ -154,13 +160,14 @@ class Email
                 $variables[$placeholder] = 'Not Defined';
             }
         }
+
         return $variables;
     }
 
     public function getEmailsFromRequest(array $request): array
     {
         $to_emails = [];
-         
+
         if (is_array($request)) {
             foreach ($request as $toemail) {
                 $to_emails[] = trim($toemail);

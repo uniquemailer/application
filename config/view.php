@@ -15,7 +15,7 @@ return [
 
     'paths' => [
         resource_path('views'),
-        storage_path('app/emails-templates')
+        storage_path('app/emails-templates'),
     ],
 
     /*

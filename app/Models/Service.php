@@ -2,22 +2,21 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Spatie\Sluggable\HasSlug;
 use Spatie\Sluggable\SlugOptions;
-use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Service extends Model
 {
-    use HasFactory, SoftDeletes, HasSlug;
+    use HasFactory, HasSlug, SoftDeletes;
 
     protected $fillable = [
         'name',
         'slug',
         'template_id',
-        'email_type'
+        'email_type',
     ];
 
     public function template()
@@ -34,25 +33,27 @@ class Service extends Model
     {
         $rst = '';
         foreach ($this->contactGroups as $contactGroup) {
-            $rst .= $contactGroup->name . ', ';
+            $rst .= $contactGroup->name.', ';
         }
+
         return substr($rst, 0, strlen($rst) - 2);
     }
- 
+
     public function getTemplateNameAttribute()
     {
         if ($this->template) {
             return $this->template->name;
         }
+
         return null;
     }
-
 
     public function getTemplateSubjectAttribute()
     {
         if ($this->template) {
             return $this->template->subject;
         }
+
         return null;
     }
 

@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Services;
 
 use App\Models\User;
@@ -17,20 +18,21 @@ class LogService
                 'transaction_id' => $transactionId,
                 'service_id' => $service_id,
                 'created_at' => Carbon::now()->toDateTimeString(),
-                ]
+            ]
         );
     }
 
     private function parse_data(Request $request, array $keys): string
     {
         $data = $request->json()->all();
-        if (!empty(($data['data']) && is_array($data['data']))){
-            foreach($data['data'] as $key => $value){
-                if (in_array($key, $keys)){
-                    $data['data'][$key] = str_repeat('*', strlen ($value));    
+        if (! empty(($data['data']) && is_array($data['data']))) {
+            foreach ($data['data'] as $key => $value) {
+                if (in_array($key, $keys)) {
+                    $data['data'][$key] = str_repeat('*', strlen($value));
                 }
             }
         }
+
         return json_encode($data);
     }
 }

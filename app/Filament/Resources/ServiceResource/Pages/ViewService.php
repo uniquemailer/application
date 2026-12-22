@@ -3,7 +3,6 @@
 namespace App\Filament\Resources\ServiceResource\Pages;
 
 use App\Filament\Resources\ServiceResource;
-use Filament\Actions;
 use Filament\Resources\Pages\ViewRecord;
 
 class ViewService extends ViewRecord
@@ -17,11 +16,11 @@ class ViewService extends ViewRecord
         $service = $this->record;
         $template = $service->template;
         $json = [
-                'data' => $template->sample_placeholders,
-                "to" => "email1@testemail.com",
-                "transaction_id" => "TESTNUMBER111111",
-            ];
+            'data' => $template->sample_placeholders,
+            'to' => 'email1@testemail.com',
+            'transaction_id' => 'TESTNUMBER111111',
+        ];
 
-        return $json;            
+        return $json;
     }
 }

@@ -2,18 +2,16 @@
 
 namespace App\Filament\Widgets;
 
- 
+use App\Models\EmailAudit;
+use Filament\Actions\Action;
+use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Filament\Widgets\TableWidget as BaseWidget;
-use App\Models\EmailAudit;
-use Filament\Actions\Action ;
- 
-use Filament\Tables\Columns\TextColumn;
 use Illuminate\Support\HtmlString;
 
 class LatestEmails extends BaseWidget
 {
-    protected int | string | array $columnSpan = 'full';
+    protected int|string|array $columnSpan = 'full';
 
     protected static ?int $sort = 2;
 
@@ -35,15 +33,14 @@ class LatestEmails extends BaseWidget
                 Action::make('message')
                     ->modalHeading(fn (EmailAudit $record) => $record->subject)
                     ->modalContent(function (EmailAudit $record) {
-                        return new HtmlString('<pre>' . $record->message . '</pre>');
+                        return new HtmlString('<pre>'.$record->message.'</pre>');
                     })->closeModalByClickingAway()
                     ->modalSubmitAction(false)
                     ->modalCancelAction(false),
- 
+
             ])
             ->bulkActions([
                 // ...
             ])->paginated(false);
     }
- 
 }

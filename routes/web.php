@@ -13,23 +13,21 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-
 Route::get('/debug', function () {
 
     $data = [
-        'data' =>
-        [
-            "customer_name" => fake()->name(),
-            "customer_email" => fake()->email(),
-            "product_name" => fake()->catchPhrase()
+        'data' => [
+            'customer_name' => fake()->name(),
+            'customer_email' => fake()->email(),
+            'product_name' => fake()->catchPhrase(),
         ],
         'to' => [
-            'to' => fake()->email()
-        ]
+            'to' => fake()->email(),
+        ],
     ];
+
     return response()->json($data);
 });
-
 
 Route::get('/', function () {
     return response()->json(['time' => time()]);

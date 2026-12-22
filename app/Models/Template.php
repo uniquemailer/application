@@ -13,7 +13,7 @@ class Template extends Model
 
     protected $casts = [
         'placeholders' => 'array',
-        'sensitive_placeholders' => 'array'
+        'sensitive_placeholders' => 'array',
     ];
 
     public function getAllPlaceholders()
@@ -24,87 +24,89 @@ class Template extends Model
     public function setSensitivePlaceholdersAttribute($value)
     {
         $sensitive_placeholders = [];
-    
-        if (!is_array($value)){
+
+        if (! is_array($value)) {
             $array = \explode(',', $value);
-        }else{
+        } else {
             $array = $value;
         }
 
-        foreach($array as $item){
+        foreach ($array as $item) {
             $sensitive_placeholders[] = trim($item);
         }
-    
+
         $this->attributes['sensitive_placeholders'] = json_encode($sensitive_placeholders);
     }
 
     public function getSensitivePlaceholdersListAttribute()
     {
         $return = null;
-        
-        if (!is_array($this->sensitive_placeholders)){
+
+        if (! is_array($this->sensitive_placeholders)) {
             return null;
         }
 
-        foreach($this->sensitive_placeholders as $placeholder){
-            $return .= $placeholder . ', ';
+        foreach ($this->sensitive_placeholders as $placeholder) {
+            $return .= $placeholder.', ';
         }
         $return = \substr($return, 0, -2);
+
         return $return;
     }
 
     public function setPlaceholdersAttribute($value)
     {
         $placeholders = [];
-    
-        if (!is_array($value)){
+
+        if (! is_array($value)) {
             $array = \explode(',', $value);
-        }else{
+        } else {
             $array = $value;
         }
 
-        foreach($array as $item){
+        foreach ($array as $item) {
             $placeholders[] = trim($item);
         }
-    
+
         $this->attributes['placeholders'] = json_encode($placeholders);
     }
 
     public function getPlaceholdersListAttribute()
     {
         $return = null;
-        
-        if (!is_array($this->placeholders)){
+
+        if (! is_array($this->placeholders)) {
             return null;
         }
 
-        foreach($this->placeholders as $placeholder){
-            $return .= $placeholder . ', ';
+        foreach ($this->placeholders as $placeholder) {
+            $return .= $placeholder.', ';
         }
         $return = \substr($return, 0, -2);
+
         return $return;
     }
 
     public function getSamplePlaceholdersAttribute()
     {
         $return = [];
-        
-        if (!is_array($this->placeholders)){
+
+        if (! is_array($this->placeholders)) {
             return null;
         }
 
-        if (!is_array($this->sensitive_placeholders)){
+        if (! is_array($this->sensitive_placeholders)) {
             return null;
-        }        
-
-        foreach($this->placeholders as $placeholder){
-            $return[$placeholder] = 'Enter ' . str_replace('_', ' ', $placeholder);
         }
 
-        foreach($this->sensitive_placeholders as $placeholder){
-            $return[$placeholder] = 'Enter ' . str_replace('_', ' ', $placeholder);
-        }        
+        foreach ($this->placeholders as $placeholder) {
+            $return[$placeholder] = 'Enter '.str_replace('_', ' ', $placeholder);
+        }
+
+        foreach ($this->sensitive_placeholders as $placeholder) {
+            $return[$placeholder] = 'Enter '.str_replace('_', ' ', $placeholder);
+        }
 
         return $return;
-    }    
+    }
 }

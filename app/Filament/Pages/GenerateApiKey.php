@@ -2,17 +2,17 @@
 
 namespace App\Filament\Pages;
 
+use BackedEnum;
 use Filament\Pages\Page;
 use Illuminate\Support\Facades\Auth;
-use BackedEnum;
 
 class GenerateApiKey extends Page
 {
-    protected static  string | BackedEnum | null $navigationIcon = 'heroicon-o-key';
+    protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-key';
 
     protected static ?int $navigationSort = 14;
 
-    protected  string $view = 'filament.pages.generate-api-key';
+    protected string $view = 'filament.pages.generate-api-key';
 
     public string $key;
 

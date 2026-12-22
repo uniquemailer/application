@@ -1,68 +1,54 @@
 <?php
 
 use App\Filament\Resources\ContactGroupResource;
-use App\Filament\Resources\ContactResource;
-use App\Filament\Resources\ServiceResource;
-use App\Models\Contact;
+use App\Filament\Resources\ContactGroupResource\Pages\ManageContactGroups;
 use App\Models\ContactGroup;
-use App\Models\Service;
-use App\Models\Template;
+use App\Models\User;
+use Filament\Actions\CreateAction;
+use Filament\Actions\EditAction;
 
+use function Pest\Laravel\actingAs;
 use function Pest\Livewire\livewire;
 
+beforeEach(function () {
+    actingAs(User::factory()->create());
+});
 
 it('can render page', function () {
     $this->get(ContactGroupResource::getUrl('index'))->assertSuccessful();
 });
 
-
 it('can create a contact group', function () {
-    $fake = fake()->name;
-    livewire(ContactGroupResource\Pages\CreateContactGroup::class)
-        ->fillForm([
-            'name' => $fake,
+    $name = fake()->name();
 
+    livewire(ManageContactGroups::class)
+        ->callAction(CreateAction::class, data: [
+            'name' => $name,
         ])
-        ->call('create')
-        ->assertHasNoFormErrors();
+        ->assertHasNoActionErrors();
 
     $this->assertDatabaseHas(ContactGroup::class, [
-        'name' => $fake
+        'name' => $name,
     ]);
 });
 
-it('can not create a contact group', function () {
-
-    livewire(ContactGroupResource\Pages\CreateContactGroup::class)
-        ->fillForm([
+it('cannot create a contact group without a name', function () {
+    livewire(ManageContactGroups::class)
+        ->callAction(CreateAction::class, data: [
             'name' => '',
         ])
-        ->call('create')
-        ->assertHasFormErrors(['name' => 'required']);
+        ->assertHasActionErrors(['name' => 'required']);
 });
 
-
 it('can edit a contact group', function () {
+    $contactGroup = ContactGroup::factory()->create();
+    $newName = fake()->name();
 
-    $contactGroupData = ContactGroup::factory()->create();
-    $fake = fake()->name;
-    livewire(
-        ContactGroupResource\Pages\EditContactGroup::class,
-        [
-            'record' => $contactGroupData->getRouteKey()
-        ]
-    )
-        ->fillForm([
-            'name' => $fake,
+    livewire(ManageContactGroups::class)
+        ->callTableAction(EditAction::class, $contactGroup, data: [
+            'name' => $newName,
         ])
-        ->call('save')
-        ->assertHasNoErrors();
+        ->assertHasNoTableActionErrors();
 
-    expect($contactGroupData->refresh())
-        ->name->toBe($fake);
-
-    $this->assertDatabaseHas(ContactGroup::class, [
-        'name' => $fake,
-        'id' => $contactGroupData['id']
-    ]);
+    expect($contactGroup->refresh()->name)->toBe($newName);
 });

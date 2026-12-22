@@ -17,7 +17,7 @@ class UserResource extends Resource
 
     protected static ?int $navigationSort = 5;
 
-    protected static string | BackedEnum | null $navigationIcon = 'heroicon-o-users';
+    protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-users';
 
     public static function form(Schema $schema): Schema
     {

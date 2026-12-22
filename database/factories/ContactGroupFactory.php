@@ -2,10 +2,11 @@
 
 namespace Database\Factories;
 
+use App\Models\Contact;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Contact>
+ * @extends Factory<Contact>
  */
 class ContactGroupFactory extends Factory
 {
@@ -18,7 +19,7 @@ class ContactGroupFactory extends Factory
     {
         return [
             'name' => $this->faker->word(),
-          
+
         ];
     }
 }

@@ -2,22 +2,21 @@
 
 namespace App\Filament\Pages;
 
-use Filament\Pages\Page;
-use Filament\Tables\Contracts\HasTable;
-use Filament\Tables\Table;
-use Filament\Tables\Columns\TextColumn;
-use Filament\Tables\Concerns\InteractsWithTable;
 use App\Models\ApiLog as ApiLogModel;
 use BackedEnum;
 use Filament\Actions\Action;
- 
+use Filament\Pages\Page;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Concerns\InteractsWithTable;
+use Filament\Tables\Contracts\HasTable;
+use Filament\Tables\Table;
 use Illuminate\Support\HtmlString;
 
 class ApiLog extends Page implements HasTable
 {
     use InteractsWithTable;
 
-    protected static  string | BackedEnum | null $navigationIcon = 'heroicon-o-document-text';
+    protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-document-text';
 
     protected string $view = 'filament.pages.api-log';
 
@@ -44,12 +43,13 @@ class ApiLog extends Page implements HasTable
             ->recordActions([
 
                 Action::make('request')
-                    ->modalContent(function(ApiLogModel $record){
+                    ->modalContent(function (ApiLogModel $record) {
                         $request = $record->request;
+
                         return new HtmlString(
                             '<pre style="white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; overflow: auto; max-height: 70vh; text-align: left; padding: 1rem; width: 100%;">'
-                            . e(json_encode($request, JSON_PRETTY_PRINT))
-                            . '</pre>'
+                            .e(json_encode($request, JSON_PRETTY_PRINT))
+                            .'</pre>'
                         );
                     })->closeModalByClickingAway()
                     ->modalSubmitAction(false)
@@ -57,7 +57,7 @@ class ApiLog extends Page implements HasTable
 
                 Action::make('delete')
                     ->action(fn (ApiLogModel $record) => $record->delete())
-                    ->requiresConfirmation()
+                    ->requiresConfirmation(),
             ])
             ->toolbarActions([
                 // ...

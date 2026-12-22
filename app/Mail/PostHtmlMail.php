@@ -2,12 +2,12 @@
 
 namespace App\Mail;
 
+use App\Helpers\Email;
 use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
 use Illuminate\Queue\SerializesModels;
-use App\Helpers\Email;
 use Mustache\Engine;
-use Illuminate\Contracts\Queue\ShouldQueue;
 
 class PostHtmlMail extends Mailable implements ShouldQueue
 {
@@ -28,6 +28,7 @@ class PostHtmlMail extends Mailable implements ShouldQueue
     public function getHtmlTemplate(): ?string
     {
         $template = $this->email_model->getTemplate();
+
         return $template->html_template;
     }
 
@@ -39,7 +40,7 @@ class PostHtmlMail extends Mailable implements ShouldQueue
     public function build()
     {
         $data = $this->email_model->getPlaceholders();
-        $email_body = (new Engine())->render(
+        $email_body = (new Engine)->render(
             $this->getHtmlTemplate(),
             $data
         );

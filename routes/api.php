@@ -1,8 +1,11 @@
 <?php
 
+use App\Http\Controllers\Api\AuditLogController;
+use App\Http\Controllers\Api\SenderApiController;
+use App\Http\Controllers\Api\ServiceController;
+use App\Http\Controllers\Api\TemplateController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Api\SenderApiController;
 
 /*
 |--------------------------------------------------------------------------
@@ -22,10 +25,9 @@ Route::group(['middleware' => ['api', 'auth:sanctum']], function () {
             abort(404);
         });
 
-
-        Route::apiResource('services', App\Http\Controllers\Api\ServiceController::class)->only(['index', 'show']);
-        Route::get('/templates', [App\Http\Controllers\Api\TemplateController::class, 'index'])->name('template.index');
-        Route::get('/audit/emails', [App\Http\Controllers\Api\AuditLogController::class, 'emails'])->name('audit.emails');
-        Route::get('/audit/api', [App\Http\Controllers\Api\AuditLogController::class, 'api_log'])->name('audit.api_log');
-        Route::get('/audit/{transaction_id}', [App\Http\Controllers\Api\AuditLogController::class, 'transaction'])->name('audit.transaction');
+    Route::apiResource('services', ServiceController::class)->only(['index', 'show']);
+    Route::get('/templates', [TemplateController::class, 'index'])->name('template.index');
+    Route::get('/audit/emails', [AuditLogController::class, 'emails'])->name('audit.emails');
+    Route::get('/audit/api', [AuditLogController::class, 'api_log'])->name('audit.api_log');
+    Route::get('/audit/{transaction_id}', [AuditLogController::class, 'transaction'])->name('audit.transaction');
 });

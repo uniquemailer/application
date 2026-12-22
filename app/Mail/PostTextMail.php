@@ -40,7 +40,7 @@ class PostTextMail extends Mailable implements ShouldQueue
     public function build()
     {
         $data = $this->email_model->getPlaceholders();
-        $email_body = (new Engine())->render(
+        $email_body = (new Engine)->render(
             $this->getTextTemplate(),
             $data
         );

@@ -21,22 +21,22 @@ class TemplateForm
                             ->required(),
                         TextInput::make('subject'),
 
-                    TagsInput::make('placeholders')
-                        ->separator(',')
-                        ->placeholder('Placeholders')
-                        ->columnSpanFull(),
-                    TagsInput::make('sensitive_placeholders')
-                        ->separator(',')
-                        ->placeholder('Sensitive Placeholders')
-                        ->columnSpanFull(),
+                        TagsInput::make('placeholders')
+                            ->separator(',')
+                            ->placeholder('Placeholders')
+                            ->columnSpanFull(),
+                        TagsInput::make('sensitive_placeholders')
+                            ->separator(',')
+                            ->placeholder('Sensitive Placeholders')
+                            ->columnSpanFull(),
 
-                    Textarea::make('html_template')
-                        ->autosize()
-                        ->columnSpanFull(),
-                    Textarea::make('text_template')
-                        ->autosize()
-                        ->columnSpanFull(),
-                ]), ])->columnSpanFull(),
+                        Textarea::make('html_template')
+                            ->autosize()
+                            ->columnSpanFull(),
+                        Textarea::make('text_template')
+                            ->autosize()
+                            ->columnSpanFull(),
+                    ]), ])->columnSpanFull(),
             ]);
     }
 }

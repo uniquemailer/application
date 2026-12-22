@@ -17,7 +17,7 @@ class TemplateResource extends Resource
 
     protected static ?int $navigationSort = 2;
 
-    protected static string | BackedEnum | null $navigationIcon = 'heroicon-o-code-bracket';
+    protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-code-bracket';
 
     public static function form(Schema $schema): Schema
     {

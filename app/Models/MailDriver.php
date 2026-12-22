@@ -10,7 +10,7 @@ class MailDriver extends Model
     use HasFactory;
 
     protected $casts = [
-        'credentials' => 'array'
+        'credentials' => 'array',
     ];
 
     public function getSelectedColorAttribute()
@@ -18,6 +18,7 @@ class MailDriver extends Model
         if ($this->is_default) {
             return 'success';
         }
+
         return 'white';
     }
 }

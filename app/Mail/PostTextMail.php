@@ -2,13 +2,12 @@
 
 namespace App\Mail;
 
+use App\Helpers\Email;
 use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
 use Illuminate\Queue\SerializesModels;
-use App\Helpers\Email;
-use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Mail\Mailables\Content;
-use Illuminate\Support\Facades\Storage;
+use Mustache\Engine;
 
 class PostTextMail extends Mailable implements ShouldQueue
 {
@@ -29,41 +28,26 @@ class PostTextMail extends Mailable implements ShouldQueue
     public function getTextTemplate(): ?string
     {
         $template = $this->email_model->getTemplate();
-        if (!file_exists(Storage::get('emails-templates/' . $template->filename . '.blade.php'))) {
- 
-            Storage::put('emails-templates/' . $template->filename . '.blade.php', $template->text_template);
-        }
-        return $template->filename ;
+
+        return $template->text_template;
     }
-
-
-    public function content(): Content
-    {
-        $template = $this->getTextTemplate();
-        $data = $this->email_model->getPlaceholders();
-        return new Content(
-            text:  $template,
-            with: $data
-        );
-    } 
 
     /**
      * Build the message.
      *
      * @return $this
      */
-    /* 
     public function build()
     {
         $data = $this->email_model->getPlaceholders();
-        $email_body = $this->template_engine->render(
+        $email_body = (new Engine())->render(
             $this->getTextTemplate(),
             $data
         );
-        
+
         return $this
             ->subject($this->email_model->getSubject())
             ->text($email_body)
             ->with($data);
-    } */
+    }
 }

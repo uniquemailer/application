@@ -25,7 +25,7 @@ By leveraging our templating and auditing features, you can significantly improv
 
 ## Requirements
 
-The software is built with the Laravel framework. The current release is based on Laravel v11. All server requirements are the same as with Laravel. We highly recommend you use Redis for cache and queue support.
+The software is built with the Laravel framework. The current release is based on Laravel v13. All server requirements are the same as with Laravel. We highly recommend you use Redis for cache and queue support.
 
 
 ## Documentation

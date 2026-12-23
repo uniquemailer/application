@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\AuditLogController;
 use App\Http\Controllers\Api\SenderApiController;
 use App\Http\Controllers\Api\ServiceController;
 use App\Http\Controllers\Api\TemplateController;
+use App\Http\Controllers\Api\UserController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -25,8 +26,12 @@ Route::group(['middleware' => ['api', 'auth:sanctum']], function () {
             abort(404);
         });
 
+
+    Route::apiResource('users', UserController::class);
+
+    Route::get('/templates', [TemplateController::class, 'index'])->name('templates.index');
     Route::apiResource('services', ServiceController::class)->only(['index', 'show']);
-    Route::get('/templates', [TemplateController::class, 'index'])->name('template.index');
+    
     Route::get('/audit/emails', [AuditLogController::class, 'emails'])->name('audit.emails');
     Route::get('/audit/api', [AuditLogController::class, 'api_log'])->name('audit.api_log');
     Route::get('/audit/{transaction_id}', [AuditLogController::class, 'transaction'])->name('audit.transaction');

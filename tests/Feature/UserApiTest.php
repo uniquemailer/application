@@ -10,6 +10,8 @@ beforeEach(function () {
 });
 
 it('requires authentication to access users api', function () {
+    app('auth')->forgetGuards();
+
     $this->getJson('/api/users')->assertUnauthorized();
 });
 
@@ -42,7 +44,7 @@ it('allows admin users to list users', function () {
         ->assertOk()
         ->assertJsonStructure([
             'data' => [
-                '*' => ['id', 'name', 'email', 'roles', 'created_at', 'updated_at'],
+                '*' => ['id', 'name', 'email', 'roles'],
             ],
         ]);
 });

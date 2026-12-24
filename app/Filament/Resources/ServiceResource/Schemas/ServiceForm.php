@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\ServiceResource\Schemas;
 
 use App\Models\Template;
+use App\Enums\EmailType;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Flex;
@@ -36,10 +37,7 @@ class ServiceForm
 
                         Select::make('email_type')
                             ->label('Email format')
-                            ->options([
-                                'HTML' => 'HTML',
-                                'TEXT' => 'TEXT',
-                            ])
+                            ->options(EmailType::class)
                             ->required(),
 
                         Select::make('contact_groups')

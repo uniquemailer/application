@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\EmailType;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -18,6 +19,18 @@ class Service extends Model
         'template_id',
         'email_type',
     ];
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'email_type' => EmailType::class,
+        ];
+    }
 
     public function template()
     {

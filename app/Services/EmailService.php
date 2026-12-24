@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Contracts\Receipt;
+use App\Enums\EmailType;
 use App\Helpers\Email;
 use App\Mail\PostHtmlMail;
 use App\Mail\PostTextMail;
@@ -36,7 +37,7 @@ class EmailService
             ]);
 
             // Determine the type of email to send based on the email type
-            if ($email->getEmailType() === 'HTML') {
+            if ($email->getEmailType() === EmailType::Html) {
                 // Send an HTML email using the PostHtmlMail mailable
                 Mail::to($chunk)->queue((new PostHtmlMail($email))->onQueue('emails'));
             } else {

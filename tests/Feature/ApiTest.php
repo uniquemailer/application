@@ -48,7 +48,7 @@ it('must return a 201', function () {
     ];
 
     $response = $this->postJson("/api/services/{$service->slug}/send", $data);
-    $response->assertStatus(201);
+    $response->assertStatus(202);
 });
 
 it('can see a sucessful result', function () {

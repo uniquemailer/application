@@ -12,11 +12,6 @@ use Illuminate\Http\JsonResponse;
 
 class SenderApiController extends ApiController
 {
-    public function notfound(): JsonResponse
-    {
-        return response()->json(['message' => 'Not found'], 404);
-    }
-
     public function send(
         SendEmailRequest $request,
         Service $service,
@@ -24,10 +19,12 @@ class SenderApiController extends ApiController
         EmailService $emailService
     ): JsonResponse {
 
+        $validated = $request->validated();
+
         $email = new Email;
         $email->setService($service);
-        $email->createContent($request->data);
-        $email->setTransactionId($request->transaction_id);
+        $email->createContent($validated['data']);
+        $email->setTransactionId($validated['transaction_id'] ?? null);
 
         $transactionId = $email->getTransactionId();
 
@@ -40,7 +37,7 @@ class SenderApiController extends ApiController
         );
 
         $receipt = (new Receipt)
-            ->setToEmails($email->getEmailsFromRequest($request->to))
+            ->setToEmails($email->getEmailsFromRequest($validated['to']))
             ->setGroupEmails($service->contactGroups()->with('contacts')->get());
 
         $emailService->sendQueue($receipt, $email);
@@ -48,6 +45,6 @@ class SenderApiController extends ApiController
         return response()->json([
             'message' => 'The email saved to queue',
             'queue_id' => $transactionId,
-        ], 201);
+        ], 202);
     }
 }

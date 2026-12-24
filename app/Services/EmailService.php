@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Contracts\Receipt;
+use App\Enums\EmailType;
 use App\Helpers\Email;
 use App\Mail\PostHtmlMail;
 use App\Mail\PostTextMail;
@@ -35,14 +36,7 @@ class EmailService
                 'To' => $chunk,
             ]);
 
-            // Determine the type of email to send based on the email type
-            if ($email->getEmailType() === 'HTML') {
-                // Send an HTML email using the PostHtmlMail mailable
-                Mail::to($chunk)->queue((new PostHtmlMail($email))->onQueue('emails'));
-            } else {
-                // Send a text email using the PostTextMail mailable
-                Mail::to($chunk)->queue((new PostTextMail($email))->onQueue('emails'));
-            }
+            $this->queueMailable($chunk, $email);
             $count++;
         }
         Log::debug('Sent '.$count.' emails to primary contact list');
@@ -60,15 +54,19 @@ class EmailService
         $count = $groupEmails->count();
 
         if ($count > 0) {
-            if ($email->getEmailType() === 'HTML') {
-                // Send an HTML email using the PostHtmlMail mailable
-                Mail::to($groupEmails)->queue((new PostHtmlMail($email))->onQueue('emails'));
-            } else {
-                // Send a text email using the PostTextMail mailable
-                Mail::to($groupEmails)->queue((new PostTextMail($email))->onQueue('emails'));
-            }
+            // TODO: Consider recipient privacy — chunk by 1 or use Mail::bcc($groupEmails) so group members don't see each other's addresses.
+            $this->queueMailable($groupEmails, $email);
         }
 
         Log::debug('Sent '.$count.' emails to group contact list');
+    }
+
+    private function queueMailable(mixed $recipients, Email $email): void
+    {
+        $mailable = $email->getEmailType() === EmailType::Html
+            ? new PostHtmlMail($email)
+            : new PostTextMail($email);
+
+        Mail::to($recipients)->queue($mailable->onQueue('emails'));
     }
 }

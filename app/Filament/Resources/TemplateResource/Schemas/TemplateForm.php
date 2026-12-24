@@ -2,6 +2,8 @@
 
 namespace App\Filament\Resources\TemplateResource\Schemas;
 
+use Filament\Forms\Components\CodeEditor;
+use Filament\Forms\Components\CodeEditor\Enums\Language;
 use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -30,8 +32,8 @@ class TemplateForm
                             ->placeholder('Sensitive Placeholders')
                             ->columnSpanFull(),
 
-                        Textarea::make('html_template')
-                            ->autosize()
+                        CodeEditor::make('html_template')
+                            ->language(Language::Html)
                             ->columnSpanFull(),
                         Textarea::make('text_template')
                             ->autosize()

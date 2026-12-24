@@ -13,16 +13,16 @@ class PostTextMail extends Mailable implements ShouldQueue
 {
     use Queueable, SerializesModels;
 
-    public $email_model;
+   
 
     /**
      * Create a new message instance.
      *
      * @return void
      */
-    public function __construct(Email $email_model)
+    public function __construct(private Email $email_model)
     {
-        $this->email_model = $email_model;
+        
     }
 
     public function getTextTemplate(): ?string
@@ -47,7 +47,6 @@ class PostTextMail extends Mailable implements ShouldQueue
 
         return $this
             ->subject($this->email_model->getSubject())
-            ->text($email_body)
-            ->with($data);
+            ->withSymfonyMessage(fn ($message) => $message->text($email_body));
     }
 }

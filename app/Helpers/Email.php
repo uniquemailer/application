@@ -2,25 +2,26 @@
 
 namespace App\Helpers;
 
+use App\Enums\EmailType;
 use App\Models\Service;
 use App\Models\Template;
 use Illuminate\Support\Str;
 
 class Email
 {
-    protected $template;
+    protected ?Template $template = null;
 
-    protected $service;
+    protected ?Service $service = null;
 
-    protected $placeholders;
+    protected array $placeholders = [];
 
-    protected $transaction_id;
+    protected ?string $transaction_id = null;
 
-    protected $subject;
+    protected ?string $subject = null;
 
-    protected $sensitive_keys;
+    protected ?array $sensitive_keys = null;
 
-    protected $email_type = 'HTML';
+    protected EmailType $email_type = EmailType::Html;
 
     /**
      * Get the value of sensitive keys
@@ -134,17 +135,20 @@ class Email
         return $this->template;
     }
 
-    public function createContent(array $request)
+    public function createContent(array $request): void
     {
         $service = $this->service;
         $template = $service->template;
         $this->setSensitiveKeys($template->sensitive_placeholders);
-        $placeholders = array_merge($template->placeholders, $template->sensitive_placeholders);
+        $placeholders = array_merge($template->placeholders ?? [], $template->sensitive_placeholders ?? []);
         $variables = $this->updateVariableList($placeholders, $request);
 
-        $this->setTransactionId();
-        $this->setSubject($service->template->subject);
-        $this->setTemplate($service->template);
+        if ($this->transaction_id === null) {
+            $this->setTransactionId();
+        }
+
+        $this->setSubject($template->subject);
+        $this->setTemplate($template);
         $this->setPlaceholders($variables);
         $this->email_type = $service->email_type;
     }
